@@ -1,0 +1,34 @@
+﻿@using Backend1.Services
+@inject ICalcService CalcService
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "AccessServiceDirectly";
+    var calc = CalcService.GetRandomCalc();
+}
+
+<h2>AccessServiceDirectly</h2>
+
+<p><b>Rand Value First : @calc.First</b></p>
+<p><b>Rand Value Second : @calc.Second</b></p>
+
+<p><b>Add :</b></p>
+<p>@calc.First + @calc.Second = @calc.Add</p>
+
+<p><b>Sub :</b></p>
+<p>@calc.First - @calc.Second = @calc.Sub</p>
+
+<p><b>Mult :</b></p>
+<p>@calc.First * @calc.Second = @calc.Mult</p>
+
+<p><b>Div :</b></p>
+@if (calc.Div.HasValue)
+{
+    <p>@calc.First / @calc.Second = @calc.Div</p>
+}
+else
+{
+    <p>@calc.First / @calc.Second = division by zero error</p>
+}
+
+

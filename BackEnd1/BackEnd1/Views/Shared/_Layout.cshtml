@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Backend1</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background-color: #111;
+            width: 100%;
+            color: grey;
+            padding: 15px 0;
+        }
+
+        .header-inner {
+            margin-left: 70px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            font-size: 16px;
+        }
+
+            .header-inner a {
+                color: grey;
+                text-decoration: none;
+            }
+
+                .header-inner a:hover {
+                    text-decoration: underline;
+                }
+
+        .header-title {
+            font-weight: bold;
+            color: grey;
+        }
+
+        .content {
+            padding: 30px;
+            max-width: 900px;
+            margin-left: 40px;
+        }
+
+        hr {
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            color: #444;
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+            line-height: 1.8em;
+        }
+
+            ul a {
+                color: #0056b3;
+                font-size: 18px;
+                text-decoration: none;
+            }
+
+                ul a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="header-inner">
+            <span class="header-title">Backend1</span>
+            <a asp-controller="CalcService" asp-action="Index">Home</a>
+        </div>
+    </div>
+
+    <div class="content">
+        @RenderBody()
+
+        <hr />
+        <footer>
+            © 2025 - Backend1
+        </footer>
+    </div>
+
+</body>
+</html>

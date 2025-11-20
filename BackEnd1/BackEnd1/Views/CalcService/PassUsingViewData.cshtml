@@ -1,0 +1,36 @@
+﻿@{
+    Layout = "_Layout"; 
+    
+    ViewData["Title"] = "PassUsingViewData";
+
+    int first = (int)ViewData["First"];
+    int second = (int)ViewData["Second"];
+    int add = (int)ViewData["Add"];
+    int sub = (int)ViewData["Sub"];
+    int mult = (int)ViewData["Mult"];
+    int? div = (int?)ViewData["Div"];
+}
+
+<h2>PassUsingViewData</h2>
+
+<p><b>Rand Value First : @first</b></p>
+<p><b>Rand Value Second : @second</b></p>
+
+<p><b></b>Add :</b></p>
+<p>@first + @second = @add</p>
+
+<p><b>Sub :</b></p>
+<p>@first - @second = @sub</p>
+
+<p><b>Mult :</b></p>
+<p>@first * @second = @mult</p>
+
+<p><b>Div :</b></p>
+@if (div.HasValue)
+{
+    <p>@first / @second = @div</p>
+}
+else
+{
+    <p>@first / @second = division by zero error</p>
+}

@@ -1,0 +1,30 @@
+﻿@model Backend1.Models.CalcResult
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "PassUsingModel";
+}
+
+<h2>PassUsingModel</h2>
+
+<p><b>Rand Value First : @Model.First</b></p>
+<p><b>Rand Value Second : @Model.Second</b></p>
+
+<p><b>Add :</b></p>
+<p>@Model.First + @Model.Second = @Model.Add</p>
+
+<p><b>Sub :</b></p>
+<p>@Model.First - @Model.Second = @Model.Sub</p>
+
+<p><b>Mult :</b></p>
+<p>@Model.First * @Model.Second = @Model.Mult</p>
+
+<p><b>Div :</b></p>
+@if (Model.Div.HasValue)
+{
+    <p>@Model.First / @Model.Second = @Model.Div</p>
+}
+else
+{
+    <p>@Model.First / @Model.Second = division by zero error</p>
+}

@@ -1,0 +1,37 @@
+﻿@{
+    Layout = "_Layout";
+
+    ViewData["Title"] = "PassUsingViewBag";
+
+    int first = ViewBag.First;
+    int second = ViewBag.Second;
+    int add = ViewBag.Add;
+    int sub = ViewBag.Sub;
+    int mult = ViewBag.Mult;
+    int? div = ViewBag.Div;
+}
+
+<h2>PassUsingViewBag</h2>
+
+<p><b>Rand Value First : @first</b></p>
+<p><b>Rand Value Second : @second</b></p>
+
+<p><b>Add :</b></p>
+<p>@first + @second = @add</p>
+
+<p><b>Sub :</b></p>
+<p>@first - @second = @sub</p>
+
+<p><b>Mult :</b></p>
+<p>@first * @second = @mult</p>
+
+<p><b>Div :</b></p>
+@if (div.HasValue)
+{
+    <p>@first / @second = @div</p>
+}
+else
+{
+    <p>@first / @second = division by zero error</p>
+}
+
